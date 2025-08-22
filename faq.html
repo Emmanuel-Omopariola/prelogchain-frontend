@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logchain FAQ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            top: 0;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .faq-card {
+            background: rgba(181, 180, 180, 0.05);
+    background-image: url('./assets/Q.jpg'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .faq-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .faq-title {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .faq-item {
+            margin-bottom: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            cursor: pointer;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .question-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .expand-icon {
+            margin-left: auto;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #ffffff;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-answer.active {
+            max-height: 200px;
+        }
+
+        .faq-answer-content {
+            padding: 20px;
+            color: #e0e0e0;
+            font-size: 14px;
+            line-height: 1.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .faq-item.active .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .question-icon {
+            color: rgb(47, 9, 47);
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .faq-card {
+                padding: 30px 20px;
+            }
+            
+            .faq-title {
+                font-size: 20px;
+            }
+            
+            .faq-question {
+                padding: 15px 16px;
+                font-size: 14px;
+            }
+            
+            .faq-answer-content {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="faq-card">
+            <div class="faq-badge">FAQs</div>
+            <h1 class="faq-title">Have Questions? Here Are Quick Answers To Some Of The Most Common Queries</h1>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <div class="question-icon">?</div>
+                    <span>What is Logchain?</span>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Logchain is a decentralized platform where you can store your data, documents, images, videos — with the same security and ownership as your cryptocurrency.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <div class="question-icon">?</div>
+                    <span>How is this different from Google Drive or Dropbox?</span>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Unlike traditional cloud storage, Logchain is fully decentralized. That means <strong>no central servers</strong>, <strong>no data selling</strong>, and <strong>no single point of failure</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <div class="question-icon">?</div>
+                    <span>Is my data encrypted?</span>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Absolutely. All data is <strong>end-to-end encrypted</strong>, and only you hold the key — not even we can see what you store.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <div class="question-icon">?</div>
+                    <span>Can I access my data from anywhere?</span>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes! As long as you're connected to the internet, your data is accessible across devices — <strong>without depending on one company or server</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <div class="question-icon">?</div>
+                    <span>Who owns the data I upload?</span>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <strong>You do.</strong> Logchain doesn't touch, sell, or mine your information. Everything is stored on the blockchain with your full ownership.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <div class="question-icon">?</div>
+                    <span>Do I need to own crypto to use Logchain?</span>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        No crypto required to get started — but advanced users can integrate crypto wallets for extra features and identity verification.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <div class="question-icon">?</div>
+                    <span>Is this open-source?</span>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes! Transparency is core to Logchain. You can view the code, contribute, and verify how your data is handled.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <div class="question-icon">?</div>
+                    <span>How can I be part of the launch?</span>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Join the waitlist or community channels (like Discord) to get early access, updates, and be among the first to experience Logchain.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const faqAnswer = faqItem.querySelector('.faq-answer');
+            
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-answer').classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ item
+            faqItem.classList.toggle('active');
+            faqAnswer.classList.toggle('active');
+        }
+
+        // Add smooth scrolling and enhanced animations
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(5px)';
+            });
+            
+            question.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>

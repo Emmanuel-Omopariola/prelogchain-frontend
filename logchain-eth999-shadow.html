@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logchains Admin</title>
+    <link rel="icon" type="image/png" href="./assets/logchain-logo.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #1e293b; }
+        
+        /* Enhanced Glassmorphism */
+        .glass { background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .glass-strong { background: rgba(255,255,255,0.95); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 25px 50px rgba(0,0,0,0.1); }
+        .glass-login { background: rgba(255,255,255,0.25); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 35px 68px rgba(102,126,234,0.2), inset 0 1px 0 rgba(255,255,255,0.4); }
+        
+        /* Login */
+        .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .login-container { max-width: 380px; width: 100%; border-radius: 24px; padding: 32px; position: relative; overflow: hidden; }
+        .login-container::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent); }
+        .logo { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 32px; }
+        .logo i { font-size: 32px; color: #667eea; text-shadow: 0 0 20px rgba(102,126,234,0.3); }
+        .logo h1 { color: #1e293b; font-size: 28px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 14px; }
+        .input-wrapper { position: relative; }
+        .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #9ca3af; z-index: 2; }
+        .form-control { width: 100%; padding: 16px 16px 16px 48px; border: 2px solid rgba(255,255,255,0.3); border-radius: 16px; font-size: 16px; transition: all 0.3s ease; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); }
+        .form-control:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 4px rgba(102,126,234,0.15); background: rgba(255,255,255,0.9); }
+        .btn-primary { width: 100%; padding: 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 16px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 25px rgba(102,126,234,0.3); }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(102,126,234,0.4); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+        .error-message { margin-top: 16px; padding: 12px 16px; background: rgba(239,68,68,0.15); backdrop-filter: blur(10px); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; color: #dc2626; display: none; align-items: center; gap: 8px; font-size: 14px; }
+        
+        /* Mobile-First Sidebar */
+        .dashboard { display: none; min-height: 100vh; }
+        .sidebar { width: 280px; position: fixed; height: 100vh; display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s ease; transform: translateX(-100%); }
+        .sidebar.open { transform: translateX(0); }
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 99; display: none; }
+        .sidebar-header { padding: 24px; }
+        .sidebar-header .logo { justify-content: flex-start; margin: 0; }
+        .sidebar-header .logo span { color: white; font-size: 20px; font-weight: 700; }
+        .nav-menu { flex: 1; padding: 0 16px; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 16px; color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; border-radius: 16px; margin-bottom: 8px; position: relative; }
+        .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.15); color: white; }
+        .nav-item.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; background: white; border-radius: 2px; }
+        .nav-badge { margin-left: auto; background: linear-gradient(135deg, #ef4444, #dc2626); color: white; font-size: 11px; padding: 4px 8px; border-radius: 12px; min-width: 20px; text-align: center; font-weight: 600; }
+        .sidebar-footer { padding: 16px 24px; }
+        .logout-btn { width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.1); color: white; border: none; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; font-weight: 500; }
+        .logout-btn:hover { background: rgba(239,68,68,0.8); }
+        
+        .main-content { margin-left: 0; min-height: 100vh; display: flex; flex-direction: column; }
+        .header { padding: 16px 20px; height: 70px; display: flex; align-items: center; justify-content: space-between; }
+        .header h2 { font-size: 24px; font-weight: 700; color: white; }
+        .mobile-toggle { background: rgba(255,255,255,0.15); border: none; width: 44px; height: 44px; border-radius: 12px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.3s ease; backdrop-filter: blur(10px); }
+        .mobile-toggle:hover { background: rgba(255,255,255,0.25); }
+        .user-info { display: flex; align-items: center; gap: 8px; }
+        .user-info span { color: white; font-weight: 500; font-size: 14px; display: none; }
+        .user-avatar { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+        
+        .content { flex: 1; padding: 16px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        /* Mobile-Optimized Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+        .stat-card { padding: 20px 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.3s ease; }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+        .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; flex-shrink: 0; }
+        .stat-card.subscribers .stat-icon { background: linear-gradient(135deg, #10b981, #059669); }
+        .stat-card.messages .stat-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .stat-card.activity .stat-icon { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .stat-card.conversion .stat-icon { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .stat-info h3 { font-size: 24px; font-weight: 700; color: #1f2937; margin-bottom: 2px; }
+        .stat-info p { color: #6b7280; font-size: 12px; font-weight: 500; line-height: 1.2; }
+        
+        /* Mobile-Optimized Tables */
+        .table-container { border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden; }
+        .table-header { padding: 20px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .table-header h3 { font-size: 18px; font-weight: 700; color: #1f2937; }
+        .table-controls { padding: 16px; background: rgba(248,250,252,0.8); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .control-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .search-box { position: relative; flex: 1; min-width: 200px; }
+        .search-box input { padding: 10px 12px 10px 36px; border: 2px solid rgba(0,0,0,0.1); border-radius: 10px; font-size: 14px; width: 100%; transition: all 0.3s ease; background: white; }
+        .search-box input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.1); }
+        .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af; }
+        select { padding: 8px 12px; border: 2px solid rgba(0,0,0,0.1); border-radius: 10px; font-size: 14px; background: white; cursor: pointer; }
+        select:focus { outline: none; border-color: #667eea; }
+        
+        .mobile-table { display: none; }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 12px 16px; text-align: left; font-size: 14px; }
+        .data-table th { background: rgba(248,250,252,0.8); font-weight: 600; color: #374151; font-size: 13px; }
+        .data-table tbody tr { transition: all 0.2s ease; }
+        .data-table tbody tr:hover { background: rgba(102,126,234,0.05); }
+        
+        .status-badge { padding: 4px 8px; border-radius: 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-badge.active { background: rgba(16,185,129,0.1); color: #059669; }
+        .status-badge.inactive { background: rgba(239,68,68,0.1); color: #dc2626; }
+        .status-badge.new { background: rgba(37,99,235,0.1); color: #2563eb; }
+        .status-badge.read { background: rgba(107,114,128,0.1); color: #6b7280; }
+        .status-badge.replied { background: rgba(5,150,105,0.1); color: #059669; }
+        
+        .action-btn { background: none; border: none; padding: 8px; border-radius: 8px; cursor: pointer; font-size: 14px; margin: 0 2px; transition: all 0.3s ease; }
+        .action-btn.view { color: #2563eb; }
+        .action-btn.edit { color: #f59e0b; }
+        .action-btn.delete { color: #dc2626; }
+        .action-btn.copy { color: #059669; }
+        .action-btn:hover { background: rgba(0,0,0,0.05); transform: scale(1.1); }
+        
+        .pagination { padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .pagination-info { color: #6b7280; font-size: 13px; font-weight: 500; }
+        .pagination-controls { display: flex; gap: 4px; }
+        .pagination-controls button { padding: 8px 12px; border: 2px solid rgba(0,0,0,0.1); background: white; color: #374151; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.3s ease; }
+        .pagination-controls button:hover:not(:disabled) { background: #f3f4f6; transform: translateY(-1px); }
+        .pagination-controls button.active { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-color: transparent; }
+        .pagination-controls button:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        /* Modal */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(8px); }
+        .modal-content { border-radius: 20px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
+        .modal-header { padding: 20px 16px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { font-size: 18px; font-weight: 700; color: #1f2937; }
+        .close-btn { background: rgba(0,0,0,0.1); border: none; width: 32px; height: 32px; border-radius: 50%; color: #6b7280; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s ease; }
+        .close-btn:hover { background: rgba(239,68,68,0.1); color: #dc2626; transform: scale(1.1); }
+        .modal-body { padding: 0 16px 16px; }
+        .modal-footer { padding: 16px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+        
+        .btn-secondary { background: rgba(0,0,0,0.05); color: #374151; border: 2px solid rgba(0,0,0,0.1); padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; font-size: 14px; }
+        .btn-secondary:hover { background: rgba(0,0,0,0.1); transform: translateY(-1px); }
+        
+        .detail-group { margin-bottom: 16px; }
+        .detail-group label { font-weight: 700; color: #374151; font-size: 13px; display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .detail-group span, .detail-group p { color: #6b7280; line-height: 1.5; }
+        
+        .loading { text-align: center; padding: 40px; color: #6b7280; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .spinner { width: 20px; height: 20px; border: 2px solid rgba(102,126,234,0.2); border-top: 2px solid #667eea; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .notification { position: fixed; top: 16px; right: 16px; z-index: 1001; padding: 12px 16px; border-radius: 10px; color: white; display: none; align-items: center; gap: 8px; font-weight: 500; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transform: translateX(100%); transition: all 0.3s ease; backdrop-filter: blur(10px); }
+        .notification.show { transform: translateX(0); display: flex; }
+        .notification.success { background: linear-gradient(135deg, #10b981, #059669); }
+        .notification.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .notification.info { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        
+        .copy-all-btn { background: linear-gradient(135deg, #059669, #047857); color: white; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; font-size: 13px; }
+        .copy-all-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(5,150,105,0.3); }
+        
+        /* Mobile Card Layout for Tables */
+        @media (max-width: 768px) {
+            .data-table { display: none; }
+            .mobile-table { display: block; }
+            .mobile-card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all 0.3s ease; }
+            .mobile-card:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+            .mobile-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+            .mobile-card-title { font-weight: 600; color: #1f2937; font-size: 16px; }
+            .mobile-card-subtitle { color: #6b7280; font-size: 14px; margin-top: 4px; }
+            .mobile-card-meta { color: #9ca3af; font-size: 13px; }
+            .mobile-card-actions { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+            
+            .sidebar { width: 100%; }
+            .sidebar.open + .sidebar-overlay { display: block; }
+            .user-info span { display: inline; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-info h3 { font-size: 20px; }
+            .stat-info p { font-size: 11px; }
+            .table-controls { flex-direction: column; align-items: stretch; }
+            .control-group { justify-content: space-between; width: 100%; }
+            .search-box { min-width: auto; }
+            .pagination { flex-direction: column; text-align: center; }
+            .pagination-controls { justify-content: center; }
+        }
+        
+        @media (max-width: 480px) {
+            .content { padding: 12px; }
+            .stats-grid { grid-template-columns: 1fr; gap: 8px; }
+            .stat-card { padding: 16px 12px; }
+            .stat-icon { width: 40px; height: 40px; font-size: 18px; }
+            .stat-info h3 { font-size: 18px; }
+            .modal-content { margin: 12px; max-width: calc(100% - 24px); }
+            .mobile-card { padding: 12px; }
+            .table-header { padding: 16px 12px; }
+        }
+        
+        /* Desktop Responsive */
+        @media (min-width: 1025px) {
+            .main-content { margin-left: 280px; }
+            .sidebar { transform: translateX(0); }
+            .mobile-toggle { display: none; }
+            .header { padding: 20px 24px; height: 80px; }
+            .header h2 { font-size: 28px; }
+            .user-info span { display: inline; font-size: 16px; }
+            .user-avatar { width: 44px; height: 44px; font-size: 18px; }
+            .content { padding: 24px; }
+            .stats-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+            .stat-card { padding: 24px 20px; }
+            .stat-icon { width: 56px; height: 56px; font-size: 24px; }
+            .stat-info h3 { font-size: 28px; }
+            .stat-info p { font-size: 14px; }
+        }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container glass-login">
+            <div class="logo">
+                <i class="fas fa-link"></i>
+                <h1>Admin</h1>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" class="form-control" placeholder="admin@logchains.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password" class="form-control" placeholder="Enter password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" id="loginBtn">
+                    <span class="btn-text">Sign In</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </form>
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorText"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="dashboard">
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <aside class="sidebar glass" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-link"></i>
+                    <span>Logchains</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="subscribers">
+                    <i class="fas fa-users"></i>
+                    <span>Subscribers</span>
+                    <span class="nav-badge" id="subscriberBadge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-section="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                    <span class="nav-badge" id="messageBadge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="mobile-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="pageTitle">Overview</h2>
+                </div>
+                <div class="user-info">
+                <span id="userName" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-weight: 100;">Admin</span>
+                    <div class="user-avatar">
+                        <img style="width: 100%; border-radius: 50%;" src="assets/emmaculate-x.png" alt="" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-user\'></i>';">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <section id="overview" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card subscribers glass-strong">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalSubscribers">0</h3>
+                                <p>Total Subscribers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card messages glass-strong">
+                            <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalMessages">0</h3>
+                                <p>Total Messages</p>
+                            </div>
+                        </div>
+                        <div class="stat-card activity glass-strong">
+                            <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                            <div class="stat-info">
+                                <h3 id="todayActivity">0</h3>
+                                <p>Today's Activity</p>
+                            </div>
+                        </div>
+                        <div class="stat-card conversion glass-strong">
+                            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-info">
+                                <h3 id="newMessages">0</h3>
+                                <p>New Messages</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="subscribers" class="section">
+                    <div class="table-container glass-strong">
+                        <div class="table-header">
+                            <h3>Subscribers</h3>
+                            <button class="copy-all-btn" onclick="copyAllEmails()">
+                                <i class="fas fa-copy"></i>
+                                Copy All
+                            </button>
+                        </div>
+                        <div class="table-controls">
+                            <div class="control-group">
+                                <select id="subscriberLimit" onchange="loadSubscribers()">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                </select>
+                            </div>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="subscriberSearch" placeholder="Search..." oninput="debounceSearch('subscribers')">
+                            </div>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subscribersTable">
+                                <tr><td colspan="4" class="loading"><div class="spinner"></div>Loading...</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="mobile-table" id="subscribersMobile">
+                            <div class="loading"><div class="spinner"></div>Loading...</div>
+                        </div>
+                        <div class="pagination">
+                            <div class="pagination-info" id="subscriberInfo">Showing 0 to 0 of 0 entries</div>
+                            <div class="pagination-controls" id="subscriberPagination"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="messages" class="section">
+                    <div class="table-container glass-strong">
+                        <div class="table-header">
+                            <h3>Messages</h3>
+                        </div>
+                        <div class="table-controls">
+                            <div class="control-group">
+                                <select id="messageLimit" onchange="loadMessages()">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                </select>
+                                <select id="messageStatus" onchange="loadMessages()">
+                                    <option value="">All</option>
+                                    <option value="new">New</option>
+                                    <option value="read">Read</option>
+                                    <option value="replied">Replied</option>
+                                </select>
+                            </div>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="messageSearch" placeholder="Search..." oninput="debounceSearch('messages')">
+                            </div>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Message</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messagesTable">
+                                <tr><td colspan="5" class="loading"><div class="spinner"></div>Loading...</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="mobile-table" id="messagesMobile">
+                            <div class="loading"><div class="spinner"></div>Loading...</div>
+                        </div>
+                        <div class="pagination">
+                            <div class="pagination-info" id="messageInfo">Showing 0 to 0 of 0 entries</div>
+                            <div class="pagination-controls" id="messagePagination"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="analytics" class="section">
+                    <div class="glass-strong" style="text-align: center; padding: 40px 20px; border-radius: 16px;">
+                        <i class="fas fa-chart-bar" style="font-size: 48px; margin-bottom: 16px; opacity: 0.3; color: #667eea;"></i>
+                        <h3 style="margin-bottom: 8px; color: #1f2937; font-size: 20px;">Analytics Coming Soon</h3>
+                        <p style="color: #6b7280; font-size: 14px;">Advanced analytics will be available here.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="messageModal" class="modal">
+        <div class="modal-content glass-strong">
+            <div class="modal-header">
+                <h3>Message Details</h3>
+                <button class="close-btn" onclick="closeModal('messageModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-group">
+                    <label>From</label>
+                    <span id="modalName"></span> (<span id="modalEmail"></span>)
+                </div>
+                <div class="detail-group">
+                    <label>Date</label>
+                    <span id="modalDate"></span>
+                </div>
+                <div class="detail-group">
+                    <label>Status</label>
+                    <span id="modalStatus" class="status-badge"></span>
+                </div>
+                <div class="detail-group">
+                    <label>Message</label>
+                    <p id="modalMessage" style="margin-top: 6px; line-height: 1.5; padding: 12px; background: rgba(0,0,0,0.02); border-radius: 10px; border-left: 3px solid #667eea;"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="markAsRead()">Mark as Read</button>
+                <button class="btn-primary" onclick="closeModal('messageModal')" style="padding: 10px 16px; font-size: 14px;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText"></span>
+    </div>
+
+    <script>
+        const API_BASE = 'https://prelogchain.onrender.com/api';
+        let currentUser = null, authToken = null, currentSection = 'overview', currentMessage = null, searchTimeout = null;
+        const pagination = { subscribers: { page: 1, limit: 10, total: 0 }, messages: { page: 1, limit: 10, total: 0 } };
+
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            checkAuth();
+            setupEventListeners();
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.sidebar') || e.target.closest('.mobile-toggle')) return;
+                if (window.innerWidth <= 1024) toggleSidebar(false);
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', (e) => { e.preventDefault(); showSection(item.dataset.section); });
+            });
+            document.getElementById('messageModal').addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) closeModal('messageModal');
+            });
+        }
+
+        function checkAuth() {
+            authToken = localStorage.getItem('auth_token');
+            const userData = localStorage.getItem('user_data');
+            if (authToken && userData) {
+                currentUser = JSON.parse(userData);
+                showDashboard();
+            } else showLogin();
+        }
+
+        function showLogin() {
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('userName').textContent = currentUser?.name || 'Admin';
+            loadDashboardData();
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = loginBtn.querySelector('.btn-text');
+            const spinner = loginBtn.querySelector('.spinner');
+
+            if (!email || !password) { showError('Please fill in all fields'); return; }
+
+            loginBtn.disabled = true;
+            btnText.style.display = 'none';
+            spinner.classList.remove('hidden');
+            hideError();
+
+            try {
+                const response = await fetch(`${API_BASE}/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Login failed');
+
+                authToken = data.session_token;
+                currentUser = data.user;
+                localStorage.setItem('auth_token', authToken);
+                localStorage.setItem('user_data', JSON.stringify(currentUser));
+
+                btnText.textContent = '✓ Success!';
+                btnText.style.display = 'inline-block';
+                spinner.classList.add('hidden');
+                loginBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                
+                setTimeout(() => { showDashboard(); resetLoginForm(); }, 1000);
+            } catch (error) {
+                showError(error.message);
+                resetLoginButton();
+            }
+        }
+
+        function resetLoginForm() {
+            document.getElementById('loginForm').reset();
+            resetLoginButton();
+        }
+
+        function resetLoginButton() {
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = loginBtn.querySelector('.btn-text');
+            const spinner = loginBtn.querySelector('.spinner');
+            loginBtn.disabled = false;
+            btnText.style.display = 'inline-block';
+            spinner.classList.add('hidden');
+            loginBtn.style.background = '';
+            btnText.textContent = 'Sign In';
+        }
+
+        async function logout() {
+            try {
+                await fetch(`${API_BASE}/admin/logout`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+            } catch (error) { console.error('Logout error:', error); }
+            localStorage.clear();
+            authToken = null;
+            currentUser = null;
+            showLogin();
+        }
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelector(`[data-section="${sectionName}"]`).classList.add('active');
+            
+            const titles = { 'overview': 'Overview', 'subscribers': 'Subscribers', 'messages': 'Messages', 'analytics': 'Analytics' };
+            document.getElementById('pageTitle').textContent = titles[sectionName] || 'Dashboard';
+
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionName).classList.add('active');
+            currentSection = sectionName;
+
+            if (window.innerWidth <= 1024) toggleSidebar(false);
+
+            switch(sectionName) {
+                case 'overview': loadDashboardData(); break;
+                case 'subscribers': pagination.subscribers.page = 1; loadSubscribers(); break;
+                case 'messages': pagination.messages.page = 1; loadMessages(); break;
+            }
+        }
+
+        async function loadDashboardData() {
+            try {
+                const token = localStorage.getItem('auth_token');
+                if (!token) {
+                    showLogin();
+                    return;
+                }
+
+                const response = await fetch(`${API_BASE}/admin/stats`, {
+                    method: 'GET',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}` 
+                    }
+                });
+
+                if (response.status === 401 || response.status === 403) {
+                    localStorage.clear();
+                    showLogin();
+                    return;
+                }
+
+                if (!response.ok) throw new Error('Failed to load stats');
+                const data = await response.json();
+
+                document.getElementById('totalSubscribers').textContent = data.subscribers.total.toLocaleString();
+                document.getElementById('totalMessages').textContent = data.messages.total.toLocaleString();
+                document.getElementById('todayActivity').textContent = (data.subscribers.today + data.messages.today).toLocaleString();
+                document.getElementById('newMessages').textContent = data.messages.new.toLocaleString();
+                document.getElementById('subscriberBadge').textContent = data.subscribers.total > 999 ? '999+' : data.subscribers.total;
+                document.getElementById('messageBadge').textContent = data.messages.new > 99 ? '99+' : data.messages.new;
+            } catch (error) {
+                console.error('Stats error:', error);
+                showNotification('Failed to load statistics', 'error');
+            }
+        }
+
+        async function loadSubscribers() {
+            const tableBody = document.getElementById('subscribersTable');
+            const mobileContainer = document.getElementById('subscribersMobile');
+            const limit = document.getElementById('subscriberLimit').value;
+            const search = document.getElementById('subscriberSearch').value;
+            pagination.subscribers.limit = parseInt(limit);
+
+            try {
+                tableBody.innerHTML = `<tr><td colspan="4" class="loading"><div class="spinner"></div>Loading...</td></tr>`;
+                mobileContainer.innerHTML = `<div class="loading"><div class="spinner"></div>Loading...</div>`;
+                let url = `${API_BASE}/admin/subscribers?page=${pagination.subscribers.page}&limit=${limit}`;
+                if (search) url += `&search=${encodeURIComponent(search)}`;
+
+                const response = await fetch(url, { headers: { 'Authorization': `Bearer ${authToken}` } });
+                if (!response.ok) throw new Error('Failed to load subscribers');
+                const data = await response.json();
+                renderSubscribers(data.subscribers);
+                updatePagination('subscribers', data.pagination);
+            } catch (error) {
+                console.error('Subscribers error:', error);
+                const errorMsg = '<div style="text-align: center; padding: 20px; color: #ef4444;">Failed to load subscribers</div>';
+                tableBody.innerHTML = `<tr><td colspan="4">${errorMsg}</td></tr>`;
+                mobileContainer.innerHTML = errorMsg;
+            }
+        }
+
+        async function loadMessages() {
+            const tableBody = document.getElementById('messagesTable');
+            const mobileContainer = document.getElementById('messagesMobile');
+            const limit = document.getElementById('messageLimit').value;
+            const search = document.getElementById('messageSearch').value;
+            const status = document.getElementById('messageStatus').value;
+            pagination.messages.limit = parseInt(limit);
+
+            try {
+                tableBody.innerHTML = `<tr><td colspan="5" class="loading"><div class="spinner"></div>Loading...</td></tr>`;
+                mobileContainer.innerHTML = `<div class="loading"><div class="spinner"></div>Loading...</div>`;
+                let url = `${API_BASE}/admin/messages?page=${pagination.messages.page}&limit=${limit}`;
+                if (search) url += `&search=${encodeURIComponent(search)}`;
+                if (status) url += `&status=${status}`;
+
+                const response = await fetch(url, { headers: { 'Authorization': `Bearer ${authToken}` } });
+                if (!response.ok) throw new Error('Failed to load messages');
+                const data = await response.json();
+                renderMessages(data.messages);
+                updatePagination('messages', data.pagination);
+            } catch (error) {
+                console.error('Messages error:', error);
+                const errorMsg = '<div style="text-align: center; padding: 20px; color: #ef4444;">Failed to load messages</div>';
+                tableBody.innerHTML = `<tr><td colspan="5">${errorMsg}</td></tr>`;
+                mobileContainer.innerHTML = errorMsg;
+            }
+        }
+
+        function renderSubscribers(subscribers) {
+            const tableBody = document.getElementById('subscribersTable');
+            const mobileContainer = document.getElementById('subscribersMobile');
+            
+            if (!subscribers.length) {
+                const noData = '<div style="text-align: center; padding: 20px; color: #6b7280;">No subscribers found</div>';
+                tableBody.innerHTML = `<tr><td colspan="4">${noData}</td></tr>`;
+                mobileContainer.innerHTML = noData;
+                return;
+            }
+            
+            tableBody.innerHTML = subscribers.map(sub => `
+                <tr>
+                    <td>${sub.email}</td>
+                    <td><span class="status-badge ${sub.is_active ? 'active' : 'inactive'}">${sub.is_active ? 'Active' : 'Inactive'}</span></td>
+                    <td>${formatDate(sub.created_at)}</td>
+                    <td>
+                        <button class="action-btn copy" onclick="copyEmail('${sub.email}')" title="Copy Email">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="deleteSubscriber(${sub.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            mobileContainer.innerHTML = subscribers.map(sub => `
+                <div class="mobile-card">
+                    <div class="mobile-card-header">
+                        <div>
+                            <div class="mobile-card-title">${sub.email}</div>
+                            <div class="mobile-card-meta">${formatDate(sub.created_at)}</div>
+                        </div>
+                        <span class="status-badge ${sub.is_active ? 'active' : 'inactive'}">${sub.is_active ? 'Active' : 'Inactive'}</span>
+                    </div>
+                    <div class="mobile-card-actions">
+                        <button class="action-btn copy" onclick="copyEmail('${sub.email}')" title="Copy Email">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="deleteSubscriber(${sub.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMessages(messages) {
+            const tableBody = document.getElementById('messagesTable');
+            const mobileContainer = document.getElementById('messagesMobile');
+            
+            if (!messages.length) {
+                const noData = '<div style="text-align: center; padding: 20px; color: #6b7280;">No messages found</div>';
+                tableBody.innerHTML = `<tr><td colspan="5">${noData}</td></tr>`;
+                mobileContainer.innerHTML = noData;
+                return;
+            }
+            
+            tableBody.innerHTML = messages.map(msg => `
+                <tr ${msg.status === 'new' ? 'style="font-weight: 600;"' : ''}>
+                    <td>${msg.name}</td>
+                    <td>${msg.message.length > 40 ? msg.message.substring(0, 40) + '...' : msg.message}</td>
+                    <td><span class="status-badge ${msg.status}">${msg.status}</span></td>
+                    <td>${formatDate(msg.created_at)}</td>
+                    <td>
+                        <button class="action-btn view" onclick="viewMessage('${msg.id}', '${msg.name}', '${msg.email}', '${msg.message.replace(/'/g, "\\'")}', '${msg.status}', '${msg.created_at}')" title="View">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="deleteMessage(${msg.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            mobileContainer.innerHTML = messages.map(msg => `
+                <div class="mobile-card">
+                    <div class="mobile-card-header">
+                        <div>
+                            <div class="mobile-card-title" ${msg.status === 'new' ? 'style="font-weight: 600;"' : ''}>${msg.name}</div>
+                            <div class="mobile-card-subtitle">${msg.message.length > 60 ? msg.message.substring(0, 60) + '...' : msg.message}</div>
+                            <div class="mobile-card-meta">${formatDate(msg.created_at)}</div>
+                        </div>
+                        <span class="status-badge ${msg.status}">${msg.status}</span>
+                    </div>
+                    <div class="mobile-card-actions">
+                        <button class="action-btn view" onclick="viewMessage('${msg.id}', '${msg.name}', '${msg.email}', '${msg.message.replace(/'/g, "\\'")}', '${msg.status}', '${msg.created_at}')" title="View">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="deleteMessage(${msg.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updatePagination(type, paginationData) {
+            const info = document.getElementById(`${type}Info`);
+            const controls = document.getElementById(`${type}Pagination`);
+            if (!info || !controls) return;
+            
+            pagination[type] = { ...pagination[type], ...paginationData };
+            const { page, limit, total, totalPages } = pagination[type];
+            const start = total === 0 ? 0 : (page - 1) * limit + 1;
+            const end = Math.min(page * limit, total);
+            
+            info.textContent = `Showing ${start} to ${end} of ${total} entries`;
+            
+            let paginationHTML = '';
+            if (totalPages > 1) {
+                paginationHTML += `<button onclick="changePage('${type}', ${page - 1})" ${page === 1 ? 'disabled' : ''}>‹</button>`;
+                for (let i = Math.max(1, page - 1); i <= Math.min(totalPages, page + 1); i++) {
+                    paginationHTML += `<button onclick="changePage('${type}', ${i})" ${i === page ? 'class="active"' : ''}>${i}</button>`;
+                }
+                paginationHTML += `<button onclick="changePage('${type}', ${page + 1})" ${page === totalPages ? 'disabled' : ''}>›</button>`;
+            }
+            controls.innerHTML = paginationHTML;
+        }
+
+        function changePage(type, page) {
+            if (page < 1 || page > pagination[type].totalPages) return;
+            pagination[type].page = page;
+            if (type === 'subscribers') loadSubscribers();
+            else if (type === 'messages') loadMessages();
+        }
+
+        function viewMessage(id, name, email, message, status, date) {
+            currentMessage = { id, name, email, message, status, date };
+            document.getElementById('modalName').textContent = name;
+            document.getElementById('modalEmail').textContent = email;
+            document.getElementById('modalDate').textContent = formatDate(date);
+            document.getElementById('modalStatus').textContent = status;
+            document.getElementById('modalStatus').className = `status-badge ${status}`;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('messageModal').style.display = 'flex';
+            if (status === 'new') updateMessageStatus(id, 'read');
+        }
+
+        async function updateMessageStatus(id, status) {
+            try {
+                const response = await fetch(`${API_BASE}/admin/messages/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                if (response.ok) { loadMessages(); loadDashboardData(); }
+            } catch (error) { console.error('Update status error:', error); }
+        }
+
+        async function deleteSubscriber(id) {
+            if (!confirm('Delete this subscriber?')) return;
+            try {
+                const response = await fetch(`${API_BASE}/admin/subscribers/${id}`, {
+                    method: 'DELETE', headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (response.ok) { showNotification('Subscriber deleted', 'success'); loadSubscribers(); loadDashboardData(); }
+                else throw new Error('Failed to delete');
+            } catch (error) { console.error(error); showNotification('Failed to delete subscriber', 'error'); }
+        }
+
+        async function deleteMessage(id) {
+            if (!confirm('Delete this message?')) return;
+            try {
+                const response = await fetch(`${API_BASE}/admin/messages/${id}`, {
+                    method: 'DELETE', headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (response.ok) { showNotification('Message deleted', 'success'); loadMessages(); loadDashboardData(); }
+                else throw new Error('Failed to delete');
+            } catch (error) { console.error(error); showNotification('Failed to delete message', 'error'); }
+        }
+
+        async function copyAllEmails() {
+            try {
+                const response = await fetch(`${API_BASE}/admin/subscribers?page=1&limit=10000`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (!response.ok) throw new Error('Failed to fetch emails');
+                const data = await response.json();
+                const emails = data.subscribers.map(sub => sub.email).join(', ');
+                await navigator.clipboard.writeText(emails);
+                showNotification(`${data.subscribers.length} emails copied!`, 'success');
+            } catch (error) {
+                console.error('Copy emails error:', error);
+                showNotification('Failed to copy emails', 'error');
+            }
+        }
+
+        async function copyEmail(email) {
+            try {
+                await navigator.clipboard.writeText(email);
+                showNotification('Email copied!', 'success');
+            } catch (error) { showNotification('Failed to copy email', 'error'); }
+        }
+
+        async function markAsRead() {
+            if (!currentMessage) return;
+            await updateMessageStatus(currentMessage.id, 'read');
+            showNotification('Message marked as read', 'success');
+            closeModal('messageModal');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            currentMessage = null;
+        }
+
+        function toggleSidebar(force) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            if (force === false) {
+                sidebar.classList.remove('open');
+                overlay.style.display = 'none';
+            } else if (force === true) {
+                sidebar.classList.add('open');
+                overlay.style.display = 'block';
+            } else {
+                sidebar.classList.toggle('open');
+                overlay.style.display = sidebar.classList.contains('open') ? 'block' : 'none';
+            }
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            document.getElementById('errorText').textContent = message;
+            errorEl.style.display = 'flex';
+        }
+
+        function hideError() { 
+            document.getElementById('errorMessage').style.display = 'none'; 
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notificationText');
+            const icon = notification.querySelector('i');
+            
+            text.textContent = message;
+            notification.className = `notification ${type}`;
+            icon.className = type === 'success' ? 'fas fa-check-circle' :
+                           type === 'error' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle';
+            
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-US', {
+                month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        function debounceSearch(type) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                pagination[type].page = 1;
+                if (type === 'subscribers') loadSubscribers();
+                else if (type === 'messages') loadMessages();
+            }, 500);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Logchain? - 3D Holographic List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: transparent;
+            padding: 3rem 0;
+            overflow: hidden;
+            perspective: 2000px;
+        }
+
+        .why-logchain-section {
+            transform-style: preserve-3d;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 30%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 400% 400%;
+            animation: holoShift 4s ease-in-out infinite;
+            text-shadow: 0 0 50px rgba(168, 85, 247, 0.5);
+            transform: perspective(1000px) rotateX(15deg);
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+        }
+
+        @keyframes holoShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .features-list {
+            margin-left: 50px;
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            transform-style: preserve-3d;
+            animation: listFloat 12s ease-in-out infinite;
+        }
+
+        @keyframes listFloat {
+            0%, 100% { transform: perspective(2000px) rotateX(5deg) rotateY(2deg) translateZ(0); }
+            50% { transform: perspective(2000px) rotateX(-2deg) rotateY(-1deg) translateZ(20px); }
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .feature-item:nth-child(1) {
+            transform: perspective(1500px) rotateX(8deg) rotateY(-5deg) translateZ(10px);
+            animation: item1Dance 8s ease-in-out infinite;
+        }
+
+        .feature-item:nth-child(2) {
+            transform: perspective(1500px) rotateX(-3deg) rotateY(3deg) translateZ(20px);
+            animation: item2Dance 8s ease-in-out infinite 2s;
+        }
+
+        .feature-item:nth-child(3) {
+            transform: perspective(1500px) rotateX(5deg) rotateY(-2deg) translateZ(15px);
+            animation: item3Dance 8s ease-in-out infinite 4s;
+        }
+
+        @keyframes item1Dance {
+            0%, 100% { transform: perspective(1500px) rotateX(8deg) rotateY(-5deg) translateZ(10px); }
+            50% { transform: perspective(1500px) rotateX(-5deg) rotateY(3deg) translateZ(30px); }
+        }
+
+        @keyframes item2Dance {
+            0%, 100% { transform: perspective(1500px) rotateX(-3deg) rotateY(3deg) translateZ(20px); }
+            50% { transform: perspective(1500px) rotateX(6deg) rotateY(-4deg) translateZ(40px); }
+        }
+
+        @keyframes item3Dance {
+            0%, 100% { transform: perspective(1500px) rotateX(5deg) rotateY(-2deg) translateZ(15px); }
+            50% { transform: perspective(1500px) rotateX(-4deg) rotateY(5deg) translateZ(35px); }
+        }
+
+        .feature-item:hover {
+            transform: perspective(1500px) rotateX(0deg) rotateY(0deg) translateZ(60px) scale(1.05);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(168, 85, 247, 0.4);
+            background-image: url('./assets/des.jpg'); /* Replace with your image path */
+            background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+            box-shadow: 
+                0 40px 100px rgba(245, 235, 255, 0.3),
+                0 20px 50px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.8s ease;
+            z-index: 1;
+        }
+
+        .feature-item:hover::before {
+            left: 100%;
+        }
+
+        .feature-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            background: linear-gradient(135deg, 
+                rgba(168, 85, 247, 0.1) 0%, 
+                rgba(59, 130, 246, 0.05) 50%, 
+                rgba(6, 182, 212, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: -1;
+        }
+
+        .feature-item:hover::after {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.5));
+            animation: iconPulse 3s ease-in-out infinite;
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 2;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: perspective(500px) rotateY(360deg) rotateX(180deg) scale(1.3);
+            filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.8))
+                   ;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: perspective(500px) rotateY(0deg) scale(1); }
+            50% { transform: perspective(500px) rotateY(180deg) scale(1.1); }
+        }
+
+        .feature-content {
+            flex: 1;
+            z-index: 2;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .feature-item:hover .feature-content {
+            transform: perspective(1000px) translateZ(20px);
+        }
+
+        .feature-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fdfbff 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: titleShimmer 5s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .feature-item:hover .feature-title {
+            animation: titleShimmer 1s ease-in-out infinite;
+            transform: perspective(800px) translateZ(10px);
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-item:hover .feature-description {
+            color: rgba(255, 255, 255, 0.95);
+            transform: perspective(800px) translateZ(5px);
+            text-shadow: 0 4px 20px rgba(168, 85, 247, 0.2);
+        }
+
+        /* Holographic particles */
+        .feature-item {
+            position: relative;
+        }
+
+        .feature-item:nth-child(1)::before {
+            animation: particleStream1 4s linear infinite;
+        }
+
+        .feature-item:nth-child(2)::before {
+            animation: particleStream2 4s linear infinite 1s;
+        }
+
+        .feature-item:nth-child(3)::before {
+            animation: particleStream3 4s linear infinite 2s;
+        }
+
+        @keyframes particleStream1 {
+            0% { left: -100%; background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.3), transparent); }
+            100% { left: 100%; background: linear-gradient(90deg, transparent, rgba(236, 230, 241, 0.1), transparent); }
+        }
+
+        @keyframes particleStream2 {
+            0% { left: -100%; background: linear-gradient(90deg, transparent, rgba(254, 254, 254, 0.3), transparent); }
+            100% { left: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent); }
+        }
+
+        @keyframes particleStream3 {
+            0% { left: -100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); }
+            100% { left: 100%; background: linear-gradient(90deg, transparent, rgba(220, 207, 207, 0.1), transparent); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .feature-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+                padding: 2rem;
+            }
+            
+            .feature-icon {
+                font-size: 3rem;
+            }
+            
+            .feature-title {
+                font-size: 1.5rem;
+            }
+            
+            .feature-description {
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .section-title {
+                font-size: 4rem;
+            }
+            
+            .feature-item {
+                padding: 3rem;
+            }
+            
+            .feature-icon {
+                font-size: 5rem;
+            }
+            
+            .feature-title {
+                font-size: 2rem;
+            }
+            
+            .feature-description {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="why-logchain-section" id="whysec">
+        
+        <div class="features-list">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="white">
+  <path stroke-width="1.5" d="M12 3L4.5 6v5.25c0 5.25 3.75 9.75 7.5 10.5 3.75-.75 7.5-5.25 7.5-10.5V6L12 3z" />
+  <path stroke-width="1.5" d="M9 12l2 2 4-4" />
+</svg>
+
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">Secure, Transparent, Yours</h3>
+                    <p class="feature-description">
+                        Logchain is more than just storage it's control. Unlike cloud services, your data on Logchain can't be tampered with, censored, or lost. You own your keys, and with them, your data.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="white">
+  <path stroke-width="1.5" d="M4 7a2 2 0 012-2h12a2 2 0 012 2v2H4V7z" />
+  <path stroke-width="1.5" d="M4 9h16v8a2 2 0 01-2 2H6a2 2 0 01-2-2V9z" />
+  <circle cx="16" cy="13" r="1" fill="white"/>
+</svg>
+
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">No Accounts. Just Wallets</h3>
+                    <p class="feature-description">
+                        Skip the signups and passwords. Log in with your crypto wallet and manage your files with the same security you trust for your assets.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="white">
+  <circle cx="12" cy="12" r="2" stroke-width="1.5"/>
+  <path stroke-width="1.5" d="M12 2v8M12 14v8M4 12h6M14 12h6M5.5 5.5l4 4M14.5 14.5l4 4M5.5 18.5l4-4M14.5 9.5l4-4"/>
+</svg>
+
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">Built for Web3, Ready for Everyone</h3>
+                    <p class="feature-description">
+                        Whether you're a developer, creator, or just privacy-conscious Logchain makes it easy to store and access data the decentralized way.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

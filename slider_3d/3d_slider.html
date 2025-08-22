@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glassy Carousel</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: transparent;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .banner {
+            width: 100%;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .banner .slider {
+            position: absolute;
+            width: 120px;
+            height: 160px;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-style: preserve-3d;
+            animation: autoRun 20s linear infinite;
+            z-index: 102;
+        }
+
+        @keyframes autoRun {
+            from {
+                transform: translateX(-50%) perspective(800px) rotateX(-16deg) rotateY(0deg);
+            }
+            to {
+                transform: translateX(-50%) perspective(800px) rotateX(-16deg) rotateY(360deg);
+            }
+        }
+
+        .banner .slider .item {
+            position: absolute;
+            inset: 0;
+            transform: 
+                rotateY(calc( (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+                translateZ(200px);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .banner .slider .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        /* Remove placeholder images using CSS gradients */
+
+        @keyframes shimmer {
+            0%, 100% {
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                    0 0 20px rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                box-shadow: 
+                    0 12px 40px rgba(0, 0, 0, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                    0 0 40px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .banner .content {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: auto;
+            padding: 0 20px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .banner .content h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4em;
+            font-weight: 700;
+            line-height: 0.9em;
+            color: transparent;
+            -webkit-text-stroke: 2px #fff;
+            text-stroke: 2px #fff;
+            position: relative;
+            text-align: center;
+            width: 100%;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: textShine 4s ease-in-out infinite;
+            z-index: 101;
+        }
+
+        @keyframes textShine {
+            0%, 100% {
+                -webkit-text-stroke: 2px rgba(255, 255, 255, 0.8);
+                text-stroke: 2px rgba(255, 255, 255, 0.8);
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                -webkit-text-stroke: 2px rgba(255, 255, 255, 1);
+                text-stroke: 2px rgba(255, 255, 255, 1);
+                text-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        .banner .content h1::after {
+            position: absolute;
+            inset: 0;
+            content: attr(data-content);
+            z-index: 102;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+            color: transparent;
+            animation: strokeShine 4s ease-in-out infinite;
+        }
+
+        @keyframes strokeShine {
+            0%, 100% {
+                -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            }
+            50% {
+                -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .banner .content .author {
+            font-family: 'Poppins', sans-serif;
+            z-index: 101;
+            animation: authorGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes authorGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
+            }
+        }
+
+        .banner .content h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: transparent;
+            -webkit-text-stroke: 1.5px #fff;
+            text-stroke: 1.5px #fff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .banner .content .author p {
+            font-size: 1.1em;
+            font-weight: 300;
+            opacity: 0.9;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+            text-stroke: 1px rgba(255, 255, 255, 0.8);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+       
+     
+
+        .banner .content .model::before {
+            content: '';
+            top: -15px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            position: fixed;
+            background-image: url(images/model.png);
+            background-size: 70vh;
+            border-bottom-right-radius: 100%;
+            border-bottom-left-radius: 100%;
+            background-repeat: no-repeat;
+            background-position: top center;
+            z-index: 2;
+        }
+
+        .banner .content .model::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: shine 6s ease-in-out infinite;
+            z-index: 103;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%);
+            }
+            50% {
+                transform: translateX(100%) translateY(100%);
+            }
+            100% {
+                transform: translateX(-100%) translateY(-100%);
+            }
+        }
+
+        .banner .content .model .scanning-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 255, 255, 0.05) 2px,
+                rgba(255, 255, 255, 0.05) 4px
+            );
+            animation: scanning 8s linear infinite;
+            z-index: 104;
+            pointer-events: none;
+        }
+
+        @keyframes scanning {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 20px 0;
+            }
+        }
+
+        /* Enhanced mobile responsiveness */
+        @media screen and (max-width: 768px) {
+            .banner .slider {
+                width: 100px;
+                height: 130px;
+                top: 15%;
+            }
+            
+            .banner .slider .item {
+                transform: 
+                    rotateY(calc( (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+                    translateZ(160px);
+            }
+            
+            .banner .content h1 {
+                font-size: 3em;
+            }
+            
+            .banner .content h2 {
+                font-size: 1.5em;
+            }
+            
+            .banner .content .model {
+                width: 95vw;
+                height: 250px;
+            }
+
+            .banner .content .model::before {
+                font-size: 1.5em;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .banner .slider {
+                width: 80px;
+                height: 110px;
+                top: 12%;
+            }
+            
+            .banner .slider .item {
+                transform: 
+                    rotateY(calc( (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+                    translateZ(140px);
+            }
+            
+            .banner .content h1 {
+                top: 300px;
+                font-size: 2.5em;
+            }
+            
+            .banner .content {
+                padding: 0 15px 40px;
+            }
+            #author {
+                top: 200px;
+            }
+            
+            .banner .content .model {
+                width: 95vw;
+                height: 200px;
+            }
+
+            .banner .content .model::before {
+                font-size: 1.2em;
+            }
+        }
+   
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <div class="slider" style="--quantity: 10">
+            <div class="item" style="--position: 1"><img src="../assets/boxes.jpg" alt=""></div>
+            <div class="item" style="--position: 2"><img src="../assets/r5.jpg" alt=""></div>
+            <div class="item" style="--position: 3"><img src="../assets/r1.jpg" alt=""></div>
+            <div class="item" style="--position: 4"><img src="../assets/r2.jpg" alt=""></div>
+            <div class="item" style="--position: 5"><img src="../assets/chains.jpg" alt=""></div>
+            <div class="item" style="--position: 6"><img src="../assets/r3.jpg" alt=""></div>
+            <div class="item" style="--position: 7"><img src="../assets/sky.jpg" alt=""></div>
+            <div class="item" style="--position: 8"><img src="../assets/in.jpg" alt=""></div>
+            <div class="item" style="--position: 9"><img src="../assets/r6.jpg" alt=""></div>
+            <div class="item" style="--position: 10"><img src="../assets/chain.jpeg" alt=""></div>
+        </div>
+        <div class="content">
+            <h1 data-content="SECURE.SPACE">
+                SECURE.SPACE
+            </h1>
+            <div class="author">
+                <h2>web</h2>
+                <p>3.0</p>
+            </div>
+
+            <div class="model">
+                <div class="scanning-lines"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shuffling Glass Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 550px;
+            height: 400px;
+            perspective: 1000px;
+        }
+
+        .card-stack {
+            position: relative;
+            width: 300px;
+            height: 100%;
+            cursor: pointer;
+        }
+
+       .card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(181, 180, 180, 0.05);
+    background-image: url('./assets/works.jpg'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(123, 123, 123, 0.15);
+    border-radius: 25px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    box-shadow: 
+        0 8px 32px rgba(255, 255, 255, 0.1),
+        0 2px 8px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+
+        .card:before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.02));
+            z-index: -1;
+        }
+
+        .card:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.8s ease;
+            z-index: 1;
+        }
+
+        .card:hover:after {
+            left: 100%;
+        }
+
+        .card.top {
+            z-index: 3;
+            transform: translateZ(20px) rotateX(2deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card.middle {
+            z-index: 2;
+            transform: translateZ(10px) rotateX(1deg) translateY(5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card.bottom {
+            z-index: 1;
+            transform: translateZ(0) translateY(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card.flip-out {
+            transform: translateX(600px) rotateY(360deg) rotateZ(45deg) scale(0.6);
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .card.slide-up {
+            transform: translateZ(20px) rotateX(2deg);
+            z-index: 3;
+        }
+
+        .icon {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .icon svg {
+            width: 60px;
+            height: 60px;
+            fill: white;
+        }
+
+        .card h3 {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            line-height: 1.4;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-stack:hover .card.top {
+            transform: translateZ(25px) rotateX(3deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-stack:hover .card.middle {
+            transform: translateZ(15px) rotateX(2deg) translateY(3px);
+        }
+
+        .card-stack:hover .card.bottom {
+            transform: translateZ(5px) translateY(7px);
+        }
+
+        .glow {
+            position: absolute;
+            inset: -3px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover .glow {
+            opacity: 1;
+        }
+
+        .step-number {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 20px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-8px) rotateX(2deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(95, 95, 95, 0.1); }
+            50% { box-shadow: 0 0 40px rgba(99, 94, 94, 0.2); }
+        }
+
+        .card.top {
+            animation: float 4s ease-in-out infinite, pulse-glow 3s ease-in-out infinite;
+        }
+
+        .card.middle {
+            animation: float 4s ease-in-out infinite 0.7s, pulse-glow 3s ease-in-out infinite 0.5s;
+        }
+
+        .card.bottom {
+            animation: float 4s ease-in-out infinite 1.4s, pulse-glow 3s ease-in-out infinite 1s;
+        }
+
+        .card::before {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.02));
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card-stack" onclick="shuffleCards()">
+            <div class="card top" id="card1">
+                <div class="glow"></div>
+                <div class="step-number">01</div>
+                <div class="icon">
+                      <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>AB Download Manager</title><path d="M10.98 0c-.235 0-.425.2-.425.446V8.92c0 .246-.19.446-.425.446h-.704c-.346 0-.547.41-.346.705l2.574 3.782c.17.25.522.25.692 0l2.574-3.782c.201-.295 0-.705-.346-.705h-.704a.436.436 0 0 1-.425-.446V.446A.436.436 0 0 0 13.02 0ZM7.387 1.562a.732.732 0 0 0-.405.161l-1.096.883a.77.77 0 0 0-.123 1.066.735.735 0 0 0 1.045.126l1.096-.882a.77.77 0 0 0 .123-1.067.738.738 0 0 0-.64-.287Zm9.346 0a.737.737 0 0 0-.64.287.77.77 0 0 0 .123 1.067l1.096.882c.323.26.79.204 1.045-.126a.77.77 0 0 0-.123-1.066l-1.096-.883a.733.733 0 0 0-.405-.16ZM3.039 6.036a.745.745 0 0 0-.675.48l-.512 1.326c-.15.39.037.831.42.985a.74.74 0 0 0 .965-.428l.512-1.325a.765.765 0 0 0-.419-.985.728.728 0 0 0-.291-.053Zm18.042 0a.738.738 0 0 0-.29.053.765.765 0 0 0-.42.985l.512 1.325a.74.74 0 0 0 .965.428.765.765 0 0 0 .42-.985l-.512-1.325a.745.745 0 0 0-.675-.481ZM0 12a12 12 0 0 0 .913 4.592 11.997 11.997 0 0 0 2.42 3.703c.684-.681 1.565-1 2.489-1.053.925-.055 1.893.156 2.745.532a8.497 8.497 0 0 0 6.866 0c1.702-.751 3.865-.843 5.234.52a11.997 11.997 0 0 0 2.42-3.702A12 12 0 0 0 24 12h-3.687c-1.301 0-2.315 1.094-2.813 2.296a6 6 0 0 1-11.087 0C5.915 13.094 4.902 12 3.601 12Zm5.875 7.769c-.727.04-1.407.275-1.957.727-.073.06-.14.119-.204.18a11.997 11.997 0 0 0 3.694 2.41 12 12 0 0 0 9.184 0 11.997 11.997 0 0 0 3.694-2.41 3.977 3.977 0 0 0-.204-.18c-1.173-.963-2.96-.892-4.436-.24a9.023 9.023 0 0 1-7.292 0c-.478-.211-1.418-.546-2.48-.487Z"/></svg>
+                </div>
+                <h3>Upload Your File</h3>
+                <p>It gets encrypted securely</p>
+            </div>
+            
+            <div class="card middle" id="card2">
+                <div class="glow"></div>
+                <div class="step-number">02</div>
+                <div class="icon">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>RustDesk</title><path d="m20.6081 5.6014-1.9708 1.9588c-.347.3111-.515.8114-.3203 1.2342 1.3127 2.7471.8142 6.0223-1.3403 8.175-2.1554 2.1516-5.4343 2.6492-8.1842 1.3375-.4052-.1819-.8806-.0277-1.1926.288l-2.0031 2.0003a1.0652 1.0652 0 0 0 .192 1.6708 12.0048 12.0048 0 0 0 14.6864-1.765A11.9725 11.9725 0 0 0 22.2808 5.836a1.0652 1.0652 0 0 0-1.6727-.2345zM3.5614 3.4737A11.9716 11.9716 0 0 0 1.6967 18.137a1.0652 1.0652 0 0 0 1.6727.2345L5.33 16.4238c.3554-.3102.528-.816.3314-1.2444-1.3136-2.747-.816-6.0222 1.3394-8.1749C9.1553 4.852 12.4351 4.3543 15.185 5.666c.4006.1791.8695.0305 1.1824-.2769l2.0142-2.0123a1.0634 1.0634 0 0 0-.192-1.6708A12.0085 12.0085 0 0 0 3.519 3.5272z"/></svg>
+                </div>
+                <h3>File Distribution</h3>
+                <p>The encrypted file is split into fragments and distributed across a decentralized network of storage nodes.</p>
+            </div>
+            
+            <div class="card bottom" id="card3">
+                <div class="glow"></div>
+                <div class="step-number">03</div>
+                <div class="icon">
+                   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Hive</title><path d="M6.076 1.637a.103.103 0 00-.09.05L.014 11.95a.102.102 0 000 .104l6.039 10.26c.04.068.14.068.18 0l5.972-10.262a.102.102 0 00-.002-.104L6.166 1.687a.103.103 0 00-.09-.05zm2.863 0c-.079 0-.13.085-.09.154l5.186 8.967a.105.105 0 00.09.053h3.117c.08 0 .13-.088.09-.157l-5.186-8.966a.104.104 0 00-.09-.051H8.94zm5.891 0a.102.102 0 00-.088.154L20.656 12l-5.914 10.209a.102.102 0 00.088.154h3.123a.1.1 0 00.088-.05l5.945-10.262a.1.1 0 000-.102L18.041 1.688a.1.1 0 00-.088-.051H14.83zm-.79 11.7a.1.1 0 00-.089.052l-5.101 8.82c-.04.069.01.154.09.154h3.117a.104.104 0 00.09-.05l5.1-8.82a.103.103 0 00-.09-.155h-3.118z"/></svg>
+                </div>
+                <h3>Store on Blockchain</h3>
+                <p>A unique hash of your file is stored on the blockchain, making it immutable and verifiable.</p>
+            </div>
+             <div class="card bottom" id="card4">
+                <div class="glow"></div>
+                <div class="step-number">04</div>
+                <div class="icon">
+                     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>ONLYOFFICE</title><path d="M10.501 11.724.631 7.16c-.841-.399-.841-1.014 0-1.376l9.87-4.563c.841-.399 2.194-.399 2.998 0l9.87 4.563c.841.398.841 1.014 0 1.376l-9.87 4.563c-.841.362-2.194.362-2.998 0zm0 5.468-9.87-4.563c-.841-.399-.841-1.014 0-1.376l3.363-1.558 6.507 3.006c.841.398 2.194.398 2.998 0l6.507-3.006 3.363 1.558c.841.398.841 1.014 0 1.376l-9.87 4.563c-.841.398-2.194.398-2.998 0zm0 0.0001-9.87-4.563c-.841-.399-.841-1.014 0-1.376l3.363-1.558 6.507 3.006c.841.398 2.194.398 2.998 0l6.507-3.006 3.363 1.558c.841.398.841 1.014 0 1.376l-9.87 4.563c-.841.398-2.194.398-2.998 0zm0 5.613-9.87-4.563c-.841-.398-.841-1.014 0-1.376l3.436-1.593 6.398 2.97c.84.398 2.193.398 2.997 0l6.398-2.97 3.436 1.593c.841.399.841 1.014 0 1.376l-9.87 4.563c-.768.362-2.12.362-2.925 0z"/></svg>
+                </div>
+                <h3>Access with Your Wallet</h3>
+                <p>Use your crypto wallet (like MetaMask) to access or retrieve your data no passwords, no third parties.</p>
+            </div>
+             <div class="card bottom" id="card5">
+                <div class="glow"></div>
+                <div class="step-number">05</div>
+                <div class="icon">
+                      <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Scala</title><path d="M4.589 24c4.537 0 13.81-1.516 14.821-3v-5.729c-.957 1.408-10.284 2.912-14.821 2.912V24zM4.589 16.365c4.537 0 13.81-1.516 14.821-3V7.636c-.957 1.408-10.284 2.912-14.821 2.912v5.817zM4.589 8.729c4.537 0 13.81-1.516 14.821-3V0C18.453 1.408 9.126 2.912 4.589 2.912v5.817z"/></svg>
+                </div>
+                <h3>Transparent & Trackable</h3>
+                <p>Every upload and retrieval is logged immutably so you always know what happened, when, and by whom.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const cards = document.querySelectorAll('.card');
+        
+        function shuffleCards() {
+            const topCard = document.querySelector('.card.top');
+            
+            // Flip out the top card
+            topCard.classList.add('flip-out');
+            topCard.classList.remove('top');
+            
+            // Rearrange the stack
+            setTimeout(() => {
+                cards.forEach(card => {
+                    card.classList.remove('top', 'middle', 'bottom', 'flip-out');
+                });
+                
+                // Cycle through cards
+                currentIndex = (currentIndex + 1) % cards.length;
+                
+                for (let i = 0; i < cards.length; i++) {
+                    const cardIndex = (currentIndex + i) % cards.length;
+                    const card = cards[cardIndex];
+                    
+                    if (i === 0) {
+                        card.classList.add('top');
+                    } else if (i === 1) {
+                        card.classList.add('middle');
+                    } else {
+                        card.classList.add('bottom');
+                    }
+                }
+            }, 400);
+        }
+    </script>
+</body>
+</html>

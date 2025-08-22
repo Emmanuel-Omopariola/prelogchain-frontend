@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logchains Newsletter</title>
+</head>
+<body>
+    <div class="background">
+        <div class="glass-container" id="newsletter-container">
+            <div class="glass-header">
+                <h1>Logchains Newsletter</h1>
+                <div class="glass-badge">Web3</div>
+            </div>
+            <div class="glass-content">
+                <p>Subscribe to follow the <strong>daily journey of Web3 developers</strong>, early updates on <strong>Logchain's launch</strong>, and insights from the community driving it all.</p>
+                
+                <div class="exclusive-updates">
+                    <h3>Get exclusive updates:</h3>
+                    <ul>
+                        <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18l18-9L3 3z"/></svg> Daily Web3 developer insights</li>
+                        <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Early access to Logchain features</li>
+                        <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Community-driven content</li>
+                        <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Behind-the-scenes updates</li>
+                    </ul>
+                </div>
+
+                <div class="subscription-form">
+                    <input type="email" id="email-input" placeholder="Enter your email address" required>
+                    <button class="glass-btn primary" id="subscribe-btn">
+                        <span class="btn-text">Subscribe Now</span>
+                        <div class="btn-loader" style="display: none;">
+                            <svg class="icon plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3v18l18-9L3 3z"/>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating elements for added depth -->
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+        <div class="floating-element element-4"></div>
+    </div>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            background: transparent;
+        }
+
+        .background {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            border-radius: 20px;
+            background: rgba(181, 180, 180, 0.05);
+    background-image: url('./assets/rocket.jpeg'); /* Replace with your image path */
+    background-size: 300px;
+    background-position: 20px;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+
+
+        .glass-container {
+            position: relative;
+            width: 450px;
+            height: auto;
+            min-height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transform: perspective(1000px) rotateX(10deg) rotateY(-10deg);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: perspective(1000px) rotateX(10deg) rotateY(-10deg) translateY(0px); }
+            50% { transform: perspective(1000px) rotateX(10deg) rotateY(-10deg) translateY(-10px); }
+        }
+
+        .glass-container:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(-20px) scale(1.02);
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .glass-container.flying-away {
+            animation: flyAway 2s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+        }
+
+        .glass-container.flying-back {
+            animation: flyBack 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes flyAway {
+            0% {
+                transform: perspective(1000px) rotateX(10deg) rotateY(-10deg) translateY(0px) translateX(0px) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: perspective(1000px) rotateX(-20deg) rotateY(45deg) translateY(-200px) translateX(300px) scale(0.8);
+                opacity: 0.7;
+            }
+            100% {
+                transform: perspective(1000px) rotateX(-45deg) rotateY(90deg) translateY(-500px) translateX(800px) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes flyBack {
+            0% {
+                transform: perspective(1000px) rotateX(-45deg) rotateY(-90deg) translateY(-500px) translateX(-800px) scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: perspective(1000px) rotateX(-20deg) rotateY(-45deg) translateY(-200px) translateX(-300px) scale(0.8);
+                opacity: 0.7;
+            }
+            100% {
+                transform: perspective(1000px) rotateX(10deg) rotateY(-10deg) translateY(0px) translateX(0px) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .glass-header {
+            padding: 30px 30px 15px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .glass-header h1 {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 24px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 5px 12px;
+            border-radius: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-content {
+            padding: 30px;
+        }
+
+        .glass-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .exclusive-updates {
+            margin-bottom: 25px;
+        }
+
+        .exclusive-updates h3 {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .exclusive-updates ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exclusive-updates li {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding-left: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .exclusive-updates li:hover {
+            transform: translateX(5px);
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .subscription-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #email-input {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        #email-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #email-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-btn.primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .glass-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-btn:active:not(:disabled) {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .glass-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-loader {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .element-1 {
+            width: 80px;
+            height: 80px;
+            top: 5%;
+            left: 5%;
+            animation: floatElement1 10s ease-in-out infinite;
+        }
+
+        .element-2 {
+            width: 60px;
+            height: 60px;
+            top: 70%;
+            right: 20%;
+            animation: floatElement2 8s ease-in-out infinite reverse;
+        }
+
+        .element-3 {
+            width: 40px;
+            height: 40px;
+            top: 40%;
+            left: 80%;
+            animation: floatElement3 12s ease-in-out infinite;
+        }
+
+        .element-4 {
+            width: 50px;
+            height: 50px;
+            top: 60%;
+            left: 10%;
+            animation: floatElement2 9s ease-in-out infinite;
+        }
+
+        @keyframes floatElement1 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        @keyframes floatElement2 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(-180deg); }
+        }
+
+        @keyframes floatElement3 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(180deg); }
+        }
+
+        /* Success state */
+        .glass-container.success .glass-content::after {
+            content: "Successfully subscribed! Welcome to Logchains!";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(34, 197, 94, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            text-align: center;
+            font-weight: 600;
+            animation: successPulse 0.5s ease-out;
+        }
+
+        .glass-container.success .glass-content::before {
+            content: "";
+            position: absolute;
+            top: 45%;
+            left: 48%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            margin-right: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            vertical-align: middle;
+        }
+
+        .plane-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        @keyframes successPulse {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .glass-container {
+                width: 90%;
+                max-width: 400px;
+                transform: perspective(1000px) rotateX(5deg) rotateY(-5deg);
+            }
+            
+            .glass-header h1 {
+                font-size: 20px;
+            }
+            
+            .exclusive-updates h3 {
+                font-size: 14px;
+            }
+            
+            .exclusive-updates li {
+                font-size: 12px;
+            }
+        }
+    </style>
+    <script>
+      const API_BASE_URL = 'https://prelogchain.onrender.com/api';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const subscribeBtn = document.getElementById('subscribe-btn');
+            const emailInput = document.getElementById('email-input');
+            const container = document.getElementById('newsletter-container');
+            const btnText = subscribeBtn.querySelector('.btn-text');
+            const btnLoader = subscribeBtn.querySelector('.btn-loader');
+
+           subscribeBtn.addEventListener('click', async function() {
+    const email = emailInput.value.trim();
+    
+    if (!email || !isValidEmail(email)) {
+        // Add shake animation for invalid email
+        emailInput.style.animation = 'shake 0.5s ease-in-out';
+        setTimeout(() => {
+            emailInput.style.animation = '';
+        }, 500);
+        return;
+    }
+
+    // Disable button and show loading
+    subscribeBtn.disabled = true;
+    btnText.style.display = 'none';
+    btnLoader.style.display = 'inline-block';
+
+    try {
+        // Make API call to backend
+        const response = await fetch(`${API_BASE_URL}/subscribe`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                email: email,
+                source: 'newsletter'
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Subscription failed');
+        }
+
+        // Start airplane animation for success
+        container.classList.add('flying-away');
+        
+        setTimeout(() => {
+            // Hide the container completely
+            container.style.visibility = 'hidden';
+            container.classList.remove('flying-away');
+            container.classList.add('flying-back');
+            
+            // Show success state
+            container.classList.add('success');
+            
+            setTimeout(() => {
+                container.style.visibility = 'visible';
+            }, 100);
+            
+            setTimeout(() => {
+                container.classList.remove('flying-back', 'success');
+                
+                // Reset form
+                subscribeBtn.disabled = false;
+                btnText.style.display = 'inline-block';
+                btnLoader.style.display = 'none';
+                emailInput.value = '';
+                btnText.textContent = 'Subscribe Again?';
+            }, 2000);
+        }, 2000);
+
+    } catch (error) {
+        // Handle error
+        console.error('Subscription error:', error);
+        
+        // Reset button state
+        subscribeBtn.disabled = false;
+        btnText.style.display = 'inline-block';
+        btnLoader.style.display = 'none';
+        btnText.textContent = 'Try Again';
+        
+        // Show error (you can enhance this with better error display)
+        alert(error.message || 'Subscription failed. Please try again.');
+        
+        // Add shake animation
+        emailInput.style.animation = 'shake 0.5s ease-in-out';
+        setTimeout(() => {
+            emailInput.style.animation = '';
+            btnText.textContent = 'Subscribe Now';
+        }, 500);
+    }
+});
+
+            // Add touch/interaction animations
+            container.addEventListener('mousedown', function() {
+                this.style.transform = 'perspective(1000px) rotateX(15deg) rotateY(-15deg) scale(0.98)';
+            });
+
+            container.addEventListener('mouseup', function() {
+                this.style.transform = '';
+            });
+
+            container.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+
+            // Add touch support for mobile
+            container.addEventListener('touchstart', function() {
+                this.style.transform = 'perspective(1000px) rotateX(15deg) rotateY(-15deg) scale(0.98)';
+            });
+
+            container.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+        });
+
+        // Add shake animation for invalid email
+        const shakeKeyframes = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        
+        const style = document.createElement('style');
+        style.textContent = shakeKeyframes;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

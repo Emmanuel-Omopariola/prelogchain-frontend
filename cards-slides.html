@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuthKit Style Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: transparent;
+            height: 200px;
+            width: 400px;
+            color: white;
+            padding: 60px 20px;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .main-section-211 {
+            margin: 0 auto;
+            height: 400px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-211 {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header-title-211 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .header-subtitle-211 {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .cards-container-211 {
+            overflow-x: auto;
+            padding: 20px 0;
+            margin-bottom: 50px;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        .cards-grid-211 {
+            margin-left: 20px;
+            display: flex;
+            gap: 25px;
+            padding-bottom: 20px;
+            min-width: max-content;
+            animation: slideInFromBottom 1.2s ease-out;
+        }
+
+        @keyframes slideInFromBottom {
+            0% {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes arrowBounce {
+            0%, 100% {
+                transform: translateX(0px);
+            }
+            50% {
+                transform: translateX(5px);
+            }
+        }
+
+        .card-211 {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            width: 300px;
+            flex-shrink: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .card-211:nth-child(1) { animation-delay: 0s; }
+        .card-211:nth-child(2) { animation-delay: 1.2s; }
+        .card-211:nth-child(3) { animation-delay: 2.4s; }
+        .card-211:nth-child(4) { animation-delay: 3.6s; }
+        .card-211:nth-child(5) { animation-delay: 4.8s; }
+
+        .card-211::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .card-211:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            animation: none;
+        }
+
+        .card-image-211 {
+            width: 100%;
+            height: 180px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-211:nth-child(1) .card-image-211 {
+            background-image: url('./assets/3d.jpeg'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(20px);
+        }
+
+        .card-211:nth-child(2) .card-image-211 {
+            background-image: url('./assets/team.jpg'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(20px);        }
+
+        .card-211:nth-child(3) .card-image-211 {
+            background-image: url('./assets/save.jpeg'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(20px);        }
+
+        .card-211:nth-child(4) .card-image-211 {
+            background-image: url('./assets/cc.jpg'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(20px);        }
+
+        .card-211:nth-child(5) .card-image-211 {
+            background-image: url('./assets/globe.jpg'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(20px);        }
+
+        .image-icon-211 {
+            font-size: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .card-title-211 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #f8fafc;
+        }
+
+        .card-description-211 {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .card-button-211 {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-button-211::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .card-button-211:hover::before {
+            left: 100%;
+        }
+
+        .card-button-211:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .arrow-211 {
+            position: fixed;
+            transition: transform 0.3s ease;
+            animation: arrowBounce 2s ease-in-out infinite;
+        }
+
+        .card-button-211:hover .arrow-211 {
+            transform: translateX(3px);
+            animation: none;
+        }
+
+        .scroll-arrows-211 {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            opacity: 0.7;
+        }
+
+        .scroll-arrows-211:hover {
+            background: rgba(255, 255, 255, 0.2);
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .scroll-arrow-left-211 {
+            left: 20px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .scroll-arrow-right-211 {
+            right: 20px;
+            animation: pulse 3s ease-in-out infinite 1.5s;
+        }
+
+        .cards-container-211::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .cards-container-211::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .cards-container-211::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .cards-container-211::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .bottom-section-211 {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .bottom-title-211 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #e2e8f0;
+        }
+
+        .feature-icons-211 {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .feature-icon-211 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            min-width: 100px;
+        }
+
+        .feature-icon-211:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .feature-icon-symbol-211 {
+            font-size: 1.8rem;
+            opacity: 0.8;
+        }
+
+        .feature-icon-label-211 {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header-title-211 {
+                font-size: 2.5rem;
+            }
+            
+            .cards-container-211 {
+                padding: 20px 10px;
+            }
+
+            .feature-icons-211 {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-section-211" id="main-section-211">
+
+        
+        <div class="cards-container-211" id="cards-container-211">
+            <div class="scroll-arrows-211 scroll-arrow-left-211" id="scroll-left-211" onclick="scrollCards211('left')">‹</div>
+            <div class="scroll-arrows-211 scroll-arrow-right-211" id="scroll-right-211" onclick="scrollCards211('right')">›</div>
+            <div class="cards-grid-211" id="cards-grid-211">
+                
+                <div class="card-211" id="card-1-211">
+                    <div class="card-image-211" id="card-image-1-211">
+                     </div>
+                    <h3 class="card-title-211" id="card-title-1-211">Secure Authentication</h3>
+                    <p class="card-description-211" id="card-description-1-211">Enterprise-grade security with multi-factor authentication, SSO, and advanced threat protection for your applications.</p>
+                    <a href="#" class="card-button-211" id="card-button-1-211">Get Started <span class="arrow-211" id="arrow-1-211">→</span></a>
+                </div>
+
+                <div class="card-211" id="card-2-211">
+                    <div class="card-image-211" id="card-image-2-211">
+                    </div>
+                    <h3 class="card-title-211" id="card-title-2-211">Lightning Fast</h3>
+                    <p class="card-description-211" id="card-description-2-211">Optimized for speed with minimal bundle size and instant user authentication experiences across all devices.</p>
+                    <a href="#" class="card-button-211" id="card-button-2-211">Learn More <span class="arrow-211" id="arrow-2-211">→</span></a>
+                </div>
+
+                <div class="card-211" id="card-3-211">
+                    <div class="card-image-211" id="card-image-3-211">
+                    </div>
+                    <h3 class="card-title-211" id="card-title-3-211">Fully Customizable</h3>
+                    <p class="card-description-211" id="card-description-3-211">Beautiful, accessible components that match your brand. Complete theming control with CSS variables and custom styling.</p>
+                    <a href="#" class="card-button-211" id="card-button-3-211">Customize <span class="arrow-211" id="arrow-3-211">→</span></a>
+                </div>
+
+                <div class="card-211" id="card-4-211">
+                    <div class="card-image-211" id="card-image-4-211">
+                    </div>
+                    <h3 class="card-title-211" id="card-title-4-211">Developer Experience</h3>
+                    <p class="card-description-211" id="card-description-4-211">Simple APIs, comprehensive documentation, and powerful developer tools to get you up and running in minutes.</p>
+                    <a href="#" class="card-button-211" id="card-button-4-211">View Docs <span class="arrow-211" id="arrow-4-211">→</span></a>
+                </div>
+
+                <div class="card-211" id="card-5-211">
+                    <div class="card-image-211" id="card-image-5-211">
+                    </div>
+                    <h3 class="card-title-211" id="card-title-5-211">Global Scale</h3>
+                    <p class="card-description-211" id="card-description-5-211">Built for scale with 99.9% uptime SLA, global CDN distribution, and support for millions of concurrent users.</p>
+                    <a href="#" class="card-button-211" id="card-button-5-211">See Scale <span class="arrow-211" id="arrow-5-211">→</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Center scroll on the middle card (card 3) when page loads
+        window.addEventListener('load', function() {
+            const container = document.getElementById('cards-container-211');
+            const cardWidth = 320 + 25; // card width + gap
+            const middleCardOffset = cardWidth * 2; // Position for 3rd card (index 2)
+            container.scrollLeft = middleCardOffset - (container.offsetWidth / 2) + (cardWidth / 2);
+        });
+
+        function scrollCards211(direction) {
+            const container = document.getElementById('cards-container-211');
+            const scrollAmount = 345; // card width + gap
+            
+            if (direction === 'left') {
+                container.scrollBy({
+                    left: -scrollAmount,
+                    behavior: 'smooth'
+                });
+            } else {
+                container.scrollBy({
+                    left: scrollAmount,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Add intersection observer for card animations
+        const cards211 = document.querySelectorAll('.card-211');
+        const observer211 = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards211.forEach(card => {
+            observer211.observe(card);
+        });
+    </script>
+</body>
+</html>

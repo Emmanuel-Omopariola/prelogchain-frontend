@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./assets/logchain-logo.png">
+    <title>LOGCAIN - Coming Soon</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Orbitron', monospace;
+            background: #000;
+            position: relative;
+        }
+
+        /* Galaxy Background */
+        .galaxy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, #000000 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, #130916 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, #000000 0%, transparent 50%),
+                radial-gradient(circle at 60% 20%, #2a0441 0%, transparent 50%),
+                linear-gradient(135deg, #0f0f23 0%, #000000 50%, #000 100%);
+            z-index: -3;
+        }
+
+        /* Animated Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Black hole video positioning */
+        .black-hole-video {
+            position: fixed;
+            top: -300px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        /* Main Container */
+        .container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        /* Glassmorphism Card */
+        .cosmic-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            width: 100%;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: rotateX(10deg) rotateY(-5deg) translateZ(0);
+            animation: cardFloat 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Card floating animation */
+        @keyframes cardFloat {
+            0%, 100% { 
+                transform: rotateX(10deg) rotateY(-5deg) translateY(0px) translateZ(0);
+            }
+            25% { 
+                transform: rotateX(15deg) rotateY(-8deg) translateY(-10px) translateZ(20px);
+            }
+            50% { 
+                transform: rotateX(5deg) rotateY(-2deg) translateY(-15px) translateZ(30px);
+            }
+            75% { 
+                transform: rotateX(12deg) rotateY(-10deg) translateY(-5px) translateZ(10px);
+            }
+        }
+
+        /* Card glow effect */
+        .cosmic-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.4;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Text Styles */
+        .coming-soon {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: textGlow 2s ease-in-out infinite alternate;
+            letter-spacing: 2px;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(138, 43, 226, 0.6); }
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            margin: 20px 0;
+            text-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 40px rgba(255, 255, 255, 0.4),
+                0 0 60px rgba(255, 255, 255, 0.2);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 20px rgba(255, 255, 255, 0.8),
+                    0 0 40px rgba(255, 255, 255, 0.4),
+                    0 0 60px rgba(255, 255, 255, 0.2);
+            }
+            50% { 
+                text-shadow: 
+                    0 0 30px rgba(255, 255, 255, 1),
+                    0 0 60px rgba(255, 255, 255, 0.6),
+                    0 0 90px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        /* Countdown Styles */
+        .countdown-container {
+            margin-top: 30px;
+        }
+
+        .countdown-label {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .time-unit {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px 5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .time-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            display: block;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Particle effect */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 4s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .cosmic-card {
+                padding: 35px 25px;
+                margin: 0 15px;
+            }
+            .time-unit {
+             width: 13px;
+            }
+            .coming-soon {
+                font-size: 1.8rem;
+            }
+            .time-label {
+                font-size: 6px;
+            }
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .time-number {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Galaxy Background -->
+    <div class="galaxy-bg"></div>
+    
+    <!-- Stars -->
+    <div class="stars"></div>
+    
+     <video class="black-hole-video" autoplay muted loop> 
+        <source src="assets/blackhole.mp4" type="video/mp4">
+    </video>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="cosmic-card">
+            <div class="coming-soon">COMING SOON</div>
+            <div class="logo">LOGCAIN</div>
+            
+            <div class="countdown-container">
+                <div class="countdown-label">LAUNCHING IN</div>
+                <div class="countdown">
+                    <div class="time-unit">
+                        <span class="time-number" id="days">--</span>
+                        <div class="time-label">Days</div>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-number" id="hours">--</span>
+                        <div class="time-label">Hours</div>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-number" id="minutes">--</span>
+                        <div class="time-label">Minutes</div>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-number" id="seconds">--</span>
+                        <div class="time-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = Math.random() * 4 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 5000);
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date('November 1, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+
+        // Initialize
+        createStars();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        setInterval(createParticle, 300);
+
+        // Add gyroscope effect on mobile
+        if (window.DeviceOrientationEvent) {
+            window.addEventListener('deviceorientation', (e) => {
+                const card = document.querySelector('.cosmic-card');
+                const tiltY = e.gamma / 2; // -90 to 90
+                const tiltX = e.beta / 2;  // -180 to 180
+                
+                card.style.transform = `rotateX(${10 + tiltX}deg) rotateY(${-5 + tiltY}deg) translateZ(0)`;
+            });
+        }
+    </script>
+</body>
+</html>
